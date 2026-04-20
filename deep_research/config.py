@@ -22,6 +22,7 @@ class DeepResearchConfig:
     # OpenAI settings
     openai_api_key: str | None = None
     openai_model: str | None = None
+    openai_base_url: str | None = None
     # Azure AI Foundry settings
     foundry_endpoint: str | None = None
     foundry_model: str | None = None
@@ -48,6 +49,9 @@ class DeepResearchConfig:
         if self.openai_model is None:
             val = _env("OPENAI_MODEL")
             self.openai_model = val or None
+        if self.openai_base_url is None:
+            val = _env("OPENAI_BASE_URL", _env("OPENAI_API_BASE"))
+            self.openai_base_url = val or None
         if self.foundry_endpoint is None:
             val = _env("DEEP_RESEARCH_FOUNDRY_ENDPOINT")
             self.foundry_endpoint = val or None

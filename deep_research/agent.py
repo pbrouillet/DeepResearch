@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import os
 from typing import AsyncIterator
 
 from agent_framework import Agent
@@ -58,6 +59,8 @@ def _create_client(config: DeepResearchConfig):
             kwargs["api_key"] = config.openai_api_key
         if config.openai_model:
             kwargs["model"] = config.openai_model
+        if config.openai_base_url:
+            kwargs["base_url"] = config.openai_base_url
         client = OpenAIChatClient(**kwargs)
 
     # Configure tool call limits
